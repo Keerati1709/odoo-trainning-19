@@ -1,0 +1,6 @@
+services:
+  unikver:
+    image: unikver
+    build:
+      context: .
+      dockerfile: ./Dockerfile

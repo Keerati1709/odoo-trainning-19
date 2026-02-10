@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  db19:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: odoo19
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - db19_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo19:
+    image: odoo:19.0
+    build: .
+    depends_on:
+      - db19
+    ports:
+      - "8070:8069"
+    environment:
+      - DB_HOST=db19
+      - DB_PORT=5432
+      - DB_USER=odoo
+      - DB_PASSWORD=odoo
+      - ODOO_ADMIN_PASSWORD=admin123
+    volumes:
+      - odoo19_data:/var/lib/odoo         
+      - ./addons19:/mnt/extra-addons
+      - ./config19:/etc/odoo
+    restart: unless-stopped
+
+volumes:
+  db19_data:
+  odoo19_data:
