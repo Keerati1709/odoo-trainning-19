@@ -17,7 +17,7 @@ services:
     depends_on:
       - db19
     ports:
-      - "8070:8069"
+      - "8099:8069"
     environment:
       - DB_HOST=db19
       - DB_PORT=5432
